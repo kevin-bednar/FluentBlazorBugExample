@@ -1,0 +1,48 @@
+@page "/tab"
+
+@inject ILoggerFactory LoggerFactory
+
+<FluentGrid>
+    <FluentGridItem xs="6">
+        <FluentTabs OnTabChange="OnTabChangeEvent"
+                    OnTabSelect="OnTabSelectEvent"
+                    ActiveTabIdChanged="ActiveTabIdChangedEvent">
+            @for (var i = 0; i < 5; i++)
+            {
+                <FluentTab Label="@($"NonCollapsedTab{i}")">
+                    <FluentStack Orientation="Orientation.Horizontal">
+                        <FluentCard>
+                            <FluentLabel>Content of Tab</FluentLabel>
+                        </FluentCard>
+                    </FluentStack>
+                </FluentTab>
+            }
+        </FluentTabs>
+    </FluentGridItem>
+</FluentGrid>
+
+
+@code {
+
+    private ILogger TabLogger => LoggerFactory.CreateLogger("TabEvents");
+
+    protected override Task OnInitializedAsync()
+    {
+        return base.OnInitializedAsync();
+    }
+
+    private void OnTabChangeEvent(FluentTab args)
+    {
+        TabLogger.Log(LogLevel.Information, $"OnTabChangeEvent: {args.Label}");
+    }
+
+    private void OnTabSelectEvent(FluentTab args)
+    {
+        TabLogger.Log(LogLevel.Information, $"OnTabSelectEvent: {args.Label}");
+    }
+
+    private void ActiveTabIdChangedEvent(string args)
+    {
+        TabLogger.Log(LogLevel.Information, $"ActiveTabIdChangedEvent: {args}");
+    }
+}

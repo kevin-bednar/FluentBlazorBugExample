@@ -1,0 +1,36 @@
+@page "/tab"
+@rendermode InteractiveServer
+
+<FluentTabs>
+    @for (var i = 0; i < 5; i++)
+    {
+        <FluentTab Label="@($"TabWithLengthyName{i}")" 
+            OnTabChange="OnTabChangeEvent" 
+            OnTabSelect="OnTabSelectEvent" 
+            OnActiveTabChange="OnActiveTabChangeEvent">
+            <FluentStack Orientation="Orientation.Horizontal">
+                <FluentCard>
+                    <FluentLabel>Content of @($"TabWithLengthyName{i}")</FluentLabel>
+                </FluentCard>
+            </FluentStack>
+        </FluentTab>
+    }
+</FluentTabs>
+
+@code {
+
+    private void OnTabChangeEvent(FluentTab args)
+    {
+        Console.WriteLine($"OnTabChangeEvent: {args.Label}");
+    }
+
+    private void OnTabSelectEvent(FluentTab args)
+    {
+        Console.WriteLine($"OnTabSelectEvent: {args.Label}");
+    }
+
+    private void OnActiveTabChangeEvent(string args)
+    {
+        Console.WriteLine($"OnActiveTabChangeEvent: {args}");
+    }
+}
